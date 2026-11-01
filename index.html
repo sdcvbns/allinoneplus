@@ -914,7 +914,7 @@
     repairItem.style.gridColumn = 'span 2';
     repairItem.style.background = 'linear-gradient(135deg, rgba(0,82,212,0.06) 0%, rgba(67,100,247,0.06) 100%)';
     repairItem.style.borderColor = 'var(--primary)';
-    repairItem.onclick = () => { checkUserAndProceed('repair'); };
+    repairItem.onclick = () => { showCustomModal("تنبيه", "الخدمة غير متاحة حالياً."); };
     repairItem.innerHTML = `
       <div style="display:flex; align-items:center; gap:12px; width:100%;">
         <div style="background:var(--vibrant-gradient); color:white; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; box-shadow:0 4px 10px rgba(0,82,212,0.25);">
