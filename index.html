@@ -712,6 +712,42 @@
     }
   }
 
+  function resetRepairForm() {
+    document.getElementById('repairCountry').value = "";
+    document.getElementById('repairCountryText').innerText = "اختر البلد";
+    document.getElementById('repairCountryText').classList.add('placeholder');
+    
+    document.getElementById('repairBrand').value = "";
+    document.getElementById('repairBrandText').innerText = "اختر الشركة";
+    document.getElementById('repairBrandText').classList.add('placeholder');
+    
+    document.getElementById('repairPhoneName').value = "";
+    
+    document.getElementById('repairFault').value = "";
+    document.getElementById('repairFaultText').innerText = "اختر نوع العطل";
+    document.getElementById('repairFaultText').classList.add('placeholder');
+    
+    const imageInput = document.getElementById('repairImage');
+    imageInput.value = "";
+    updateFileName(imageInput);
+  }
+
+  function resetCompatibilityForm() {
+    document.getElementById('compReqBrand').value = "";
+    document.getElementById('compReqBrandText').innerText = "اختر الشركة";
+    document.getElementById('compReqBrandText').classList.add('placeholder');
+    
+    document.getElementById('compReqPartName').value = "";
+    
+    document.getElementById('compReqTypeSelect').value = "";
+    document.getElementById('compReqTypeSelectText').innerText = "اختر نوع التوافق";
+    document.getElementById('compReqTypeSelectText').classList.add('placeholder');
+    
+    document.getElementById('compReqCustomText').value = "";
+    document.getElementById('customCompTypeGroup').style.display = "none";
+    document.getElementById('compReqCustomText').required = false;
+  }
+
   async function submitRepair(e) {
     e.preventDefault();
     if (!document.getElementById('repairCountry').value || !document.getElementById('repairBrand').value || !document.getElementById('repairFault').value) {
@@ -740,6 +776,7 @@
     btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال الطلب`;
 
     if (res && res.status === "success") {
+      resetRepairForm();
       localStorage.setItem('alagha_active_order_id', res.orderId);
       localStorage.setItem('alagha_order_replied', 'false');
       resetStatusViewToWaiting();
@@ -779,6 +816,7 @@
     btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال الطلب`;
 
     if (res && res.status === "success") {
+      resetCompatibilityForm();
       localStorage.setItem('alagha_active_order_id', res.orderId);
       localStorage.setItem('alagha_order_replied', 'false');
       resetStatusViewToWaiting();
